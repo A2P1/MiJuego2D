@@ -1,0 +1,17 @@
+# Tu configuración actual (perfecta)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Recomendado añadir:
+/[Oo]bj/
+/.vs/
+*.csproj
+*.sln
+*.user
+*.suo
+.DS_Store
+Thumbs.db

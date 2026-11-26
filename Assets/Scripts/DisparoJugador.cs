@@ -1,0 +1,111 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class DisparoJugador : MonoBehaviour
+{
+    public enum TipoArma { Pistola, Metralleta, Escopeta }
+    public TipoArma armaActual = TipoArma.Pistola;
+
+    [Header("Configuración General")]
+    public GameObject balaPrefab;
+    public Transform puntoDisparo;
+    public float cadenciaDisparo = 0.25f;
+    public int bonusDano = 0;
+
+    [Header("Configuración Escopeta")]
+    public int perdigonesEscopeta = 5;    // Cuántas balas dispara de golpe
+    public float dispersionEscopeta = 25f; // Ángulo total del abanico en grados
+
+    private float siguienteDisparo = 0f;
+    private SistemaRuido sistemaRuido;
+
+    void Start()
+    {
+        sistemaRuido = GetComponent<SistemaRuido>();
+    }
+
+    void Update()
+    {
+        if (Time.time < siguienteDisparo) return;
+
+        bool quiereDisparar = false;
+
+        // Si es Metralleta, dispara mientras mantienes pulsado el clic izquierdo
+        if (armaActual == TipoArma.Metralleta)
+        {
+            quiereDisparar = Mouse.current.leftButton.isPressed;
+        }
+        // Si es Pistola o Escopeta, obliga a hacer clic por cada disparo
+        else
+        {
+            quiereDisparar = Mouse.current.leftButton.wasPressedThisFrame;
+        }
+
+        if (quiereDisparar)
+        {
+            if (armaActual == TipoArma.Escopeta)
+            {
+                DispararEscopeta();
+            }
+            else
+            {
+                DispararUnaBala(puntoDisparo.rotation);
+            }
+
+            siguienteDisparo = Time.time + cadenciaDisparo;
+
+            if (sistemaRuido != null)
+            {
+                sistemaRuido.EmitirRuidoDisparo();
+            }
+        }
+    }
+
+    void DispararUnaBala(Quaternion rotacionBala)
+    {
+        GameObject nuevaBala = Instantiate(balaPrefab, puntoDisparo.position, rotacionBala);
+        Bala scriptBala = nuevaBala.GetComponent<Bala>();
+        if (scriptBala != null)
+        {
+            scriptBala.dano += bonusDano;
+        }
+    }
+
+    void DispararEscopeta()
+    {
+        // Calculamos el ángulo inicial para repartir los perdigones en abanico
+        float anguloInicial = -dispersionEscopeta / 2f;
+        float pasoAngulo = dispersionEscopeta / (perdigonesEscopeta - 1);
+
+        for (int i = 0; i < perdigonesEscopeta; i++)
+        {
+            float anguloActual = anguloInicial + (pasoAngulo * i);
+            // Añadimos una pequeñísima variación aleatoria para que se sienta más natural
+            anguloActual += Random.Range(-3f, 3f);
+
+            Quaternion rotacionPerdigon = puntoDisparo.rotation * Quaternion.Euler(0, 0, anguloActual);
+
+            GameObject perdigon = Instantiate(balaPrefab, puntoDisparo.position, rotacionPerdigon);
+            Bala scriptBala = perdigon.GetComponent<Bala>();
+            if (scriptBala != null)
+            {
+                scriptBala.dano += bonusDano;
+                // Acortamos un poco el alcance de los perdigones para que sea arma de corta distancia
+                scriptBala.tiempoVida = 2f;
+            }
+        }
+    }
+
+    // Métodos que llamará el Gestor de Powerups al equipar el arma
+    public void EquiparMetralleta(float nuevaCadencia)
+    {
+        armaActual = TipoArma.Metralleta;
+        cadenciaDisparo = nuevaCadencia; // Ej: 0.09f para disparar súper rápido
+    }
+
+    public void EquiparEscopeta(float nuevaCadencia)
+    {
+        armaActual = TipoArma.Escopeta;
+        cadenciaDisparo = nuevaCadencia; // Ej: 0.65f (más lenta entre tiros, pero letal de cerca)
+    }
+}
