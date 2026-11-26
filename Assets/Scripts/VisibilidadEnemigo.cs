@@ -2,19 +2,24 @@ using UnityEngine;
 
 public class VisibilidadEnemigo : MonoBehaviour
 {
-    public LayerMask capaObstaculos; // Capa "Obstaculos" (Paredes)
-    public float distanciaMaximaVista = 12f;
+    public LayerMask capaObstaculos; // Capa "Obstaculos" (Paredes y puertas ocultas)
+    public float distanciaMaximaVista = 18f;
+    public float duracionMemoria = 5f;
+
+    [Tooltip("Márcalo en cofres, cajas y objetos para que no vuelvan a desaparecer tras descubrirlos")]
+    public bool recordarParaSiempre = false;
 
     private Transform jugador;
     private SpriteRenderer[] todosLosSprites;
-    private MeshRenderer[] todasLasMallas; // Para ocultar también su cono de visión
+    private MeshRenderer[] todasLasMallas;
+    private float temporizadorVisible = 0f;
+    private bool yaDescubierto = false;
 
     void Start()
     {
         GameObject objJugador = GameObject.FindGameObjectWithTag("Player");
         if (objJugador != null) jugador = objJugador.transform;
 
-        // Recogemos todos los dibujos del enemigo (cuerpo, arma, icono y cono)
         todosLosSprites = GetComponentsInChildren<SpriteRenderer>(true);
         todasLasMallas = GetComponentsInChildren<MeshRenderer>(true);
     }
@@ -23,32 +28,46 @@ public class VisibilidadEnemigo : MonoBehaviour
     {
         if (jugador == null) return;
 
+        // Si ya fue descubierto y es un objeto estático, se queda visible para siempre
+        if (recordarParaSiempre && yaDescubierto)
+        {
+            AplicarVisibilidad(true);
+            return;
+        }
+
         Vector2 direccion = transform.position - jugador.position;
         float distancia = direccion.magnitude;
 
-        bool esVisible = false;
-
         if (distancia <= distanciaMaximaVista)
         {
-            // Lanzamos un rayo desde el jugador hacia el enemigo; si no hay pared, es visible
             RaycastHit2D choque = Physics2D.Raycast(jugador.position, direccion.normalized, distancia, capaObstaculos);
             if (choque.collider == null)
             {
-                esVisible = true;
+                temporizadorVisible = duracionMemoria;
+                yaDescubierto = true;
             }
         }
 
-        // Encendemos o apagamos sus gráficos según si hay línea de visión directa
+        if (temporizadorVisible > 0)
+        {
+            temporizadorVisible -= Time.deltaTime;
+        }
+
+        bool esVisible = (temporizadorVisible > 0);
+        AplicarVisibilidad(esVisible);
+    }
+
+    void AplicarVisibilidad(bool estado)
+    {
         foreach (var sr in todosLosSprites)
         {
-            // No reactivamos el IconoAlerta si el enemigo está vigilando
             if (sr.gameObject.name == "IconoAlerta" && !sr.gameObject.activeSelf) continue;
-            sr.enabled = esVisible;
+            sr.enabled = estado;
         }
 
         foreach (var mr in todasLasMallas)
         {
-            mr.enabled = esVisible;
+            mr.enabled = estado;
         }
     }
 }

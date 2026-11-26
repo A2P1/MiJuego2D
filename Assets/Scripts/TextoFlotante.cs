@@ -20,7 +20,7 @@ public class TextoFlotante : MonoBehaviour
         if (textoMesh != null)
         {
             textoMesh.text = mensaje;
-            textoMesh.color = color;
+            textoMesh.color = Color.white;
             colorInicial = color;
         }
     }

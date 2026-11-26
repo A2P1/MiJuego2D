@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
-  probabilidadDrop: 50
+  probabilidadDrop: 75
   vidaMaxima: 10
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 8390fdf26b309b2469cf9adb9dbcffe3, type: 3}
@@ -348,6 +348,10 @@ MonoBehaviour:
   puntoDisparo: {fileID: 5984587190522388997}
   cadenciaDisparo: 1
   rangoDisparo: 15
+  usaEscopeta: 0
+  perdigones: 5
+  dispersion: 25
+  alcancePerdigon: 0.45
 --- !u!114 &6049730409906507383
 MonoBehaviour:
   m_ObjectHideFlags: 0

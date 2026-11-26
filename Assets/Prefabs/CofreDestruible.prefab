@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7891808609530146546}
   - component: {fileID: 2226018186166687114}
   - component: {fileID: 3876709262931454483}
+  - component: {fileID: 3888888195577907698}
   m_Layer: 0
   m_Name: CofreDestruible
   m_TagString: Destruible
@@ -170,7 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
-  probabilidadDrop: 20
+  probabilidadDrop: 100
   vidaMaxima: 2
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 725d0fb265a0b5d40808bf98fdfe01f1, type: 3}
@@ -229,3 +230,21 @@ MonoBehaviour:
     - rid: 8300988971312742400
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!114 &3888888195577907698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7490675931317105012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcacc0ea64b266146aa2fbae5eed0ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisibilidadEnemigo
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  distanciaMaximaVista: 18
+  duracionMemoria: 5
+  recordarParaSiempre: 0

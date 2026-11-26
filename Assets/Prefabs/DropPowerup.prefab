@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 219970516833038348}
   - component: {fileID: 6401352920331665740}
   - component: {fileID: 6544570663369282321}
+  - component: {fileID: 4208019848646873405}
   m_Layer: 0
   m_Name: DropPowerup
   m_TagString: Untagged
@@ -148,3 +149,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ccbba48d84c6974498ffa4ac6585b8d, type: 2}
   - {fileID: 11400000, guid: 1206890d57f68cd4b8e649ed8c68d919, type: 2}
   - {fileID: 11400000, guid: b4f931b4fc4cf1a439b3fa0b626e9c6d, type: 2}
+--- !u!114 &4208019848646873405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999039115614396552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcacc0ea64b266146aa2fbae5eed0ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisibilidadEnemigo
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  distanciaMaximaVista: 18
+  duracionMemoria: 5
+  recordarParaSiempre: 0

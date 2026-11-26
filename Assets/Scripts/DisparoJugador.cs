@@ -10,6 +10,8 @@ public class DisparoJugador : MonoBehaviour
     public GameObject balaPrefab;
     public Transform puntoDisparo;
     public float cadenciaDisparo = 0.25f;
+    private float multiplicadorDanoArma = 1f; // 1 = daño normal, 0.5 = mitad de daño
+
     public int bonusDano = 0;
 
     [Header("Configuración Escopeta")]
@@ -67,7 +69,8 @@ public class DisparoJugador : MonoBehaviour
         Bala scriptBala = nuevaBala.GetComponent<Bala>();
         if (scriptBala != null)
         {
-            scriptBala.dano += bonusDano;
+            int danoCalculado = Mathf.RoundToInt((scriptBala.dano + bonusDano) * multiplicadorDanoArma);
+            scriptBala.dano = Mathf.Max(1, danoCalculado); // Nunca hace menos de 1 de daño
         }
     }
 
@@ -89,23 +92,26 @@ public class DisparoJugador : MonoBehaviour
             Bala scriptBala = perdigon.GetComponent<Bala>();
             if (scriptBala != null)
             {
-                scriptBala.dano += bonusDano;
+                int danoCalculado = Mathf.RoundToInt((scriptBala.dano + bonusDano) * multiplicadorDanoArma);
+                scriptBala.dano = Mathf.Max(1, danoCalculado); // Nunca hace menos de 1 de daño
                 // Acortamos un poco el alcance de los perdigones para que sea arma de corta distancia
                 scriptBala.tiempoVida = 2f;
             }
         }
     }
 
-    // Métodos que llamará el Gestor de Powerups al equipar el arma
     public void EquiparMetralleta(float nuevaCadencia)
     {
         armaActual = TipoArma.Metralleta;
-        cadenciaDisparo = nuevaCadencia; // Ej: 0.09f para disparar súper rápido
+        cadenciaDisparo = nuevaCadencia;
+        multiplicadorDanoArma = 0.3f; // Hace la mitad de daño por bala (pero mínimo 1)
     }
 
     public void EquiparEscopeta(float nuevaCadencia)
     {
         armaActual = TipoArma.Escopeta;
-        cadenciaDisparo = nuevaCadencia; // Ej: 0.65f (más lenta entre tiros, pero letal de cerca)
+        cadenciaDisparo = nuevaCadencia;
+        multiplicadorDanoArma = 0.5f; // Vuelve a hacer el 100% de daño por perdigón
     }
+
 }

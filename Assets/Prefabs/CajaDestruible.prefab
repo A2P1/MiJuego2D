@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7891808609530146546}
   - component: {fileID: 2226018186166687114}
   - component: {fileID: 3876709262931454483}
+  - component: {fileID: -2864090217494127233}
   m_Layer: 0
   m_Name: CajaDestruible
   m_TagString: Destruible
@@ -172,6 +173,7 @@ MonoBehaviour:
   prefabDropPowerup: {fileID: 999039115614396552, guid: 846c9b70d2e5ad948b1469e9d4731885, type: 3}
   probabilidadDrop: 30
   vidaMaxima: 2
+  vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 045402c092c9ffc4c8f382f3095fe8ac, type: 3}
   barraVidaUI: {fileID: 0}
   panelGameOver: {fileID: 0}
@@ -228,3 +230,21 @@ MonoBehaviour:
     - rid: 8300988971312742400
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!114 &-2864090217494127233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7490675931317105012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcacc0ea64b266146aa2fbae5eed0ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisibilidadEnemigo
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
+  distanciaMaximaVista: 18
+  duracionMemoria: 5
+  recordarParaSiempre: 0

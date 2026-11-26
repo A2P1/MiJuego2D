@@ -169,9 +169,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe69a1f185ade4b4c8f8896cb44536ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bala
-  velocidad: 15
+  velocidad: 20
   tiempoVida: 1
   dano: 2
-  fuerzaEmpujon: 6
+  fuerzaEmpujon: 3
   efectoImpactoPrefab: {fileID: 2428936071116424849, guid: 50d4e59cea576534fb316b6163ac7112, type: 3}
   esBalaDeJugador: 1
