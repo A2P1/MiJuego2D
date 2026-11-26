@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
-  probabilidadDrop: 25
+  probabilidadDrop: 50
   vidaMaxima: 10
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 8390fdf26b309b2469cf9adb9dbcffe3, type: 3}

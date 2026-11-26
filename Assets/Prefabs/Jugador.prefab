@@ -399,8 +399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 898fb5086e7cb9545b7e7778fe0529ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoJugador
-  velocidadNormal: 3
-  velocidadSprint: 8
+  velocidadNormal: 4
+  velocidadSprint: 9
 --- !u!114 &2701093593150581572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,7 +417,7 @@ MonoBehaviour:
   balaPrefab: {fileID: 3592204403263607605, guid: feaf67416f531f949a90dbdfd30c67c8, type: 3}
   puntoDisparo: {fileID: 4683263493065788008}
   cadenciaDisparo: 0.2
-  bonusDano: 0
+  bonusDano: 1
   perdigonesEscopeta: 5
   dispersionEscopeta: 25
 --- !u!114 &3891134165193785699
