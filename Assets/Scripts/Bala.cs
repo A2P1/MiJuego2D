@@ -34,7 +34,7 @@ public class Bala : MonoBehaviour
         if (esBalaDeJugador && objetoTocado.CompareTag("Enemy"))
         {
             Salud saludEnemigo = objetoTocado.GetComponent<Salud>();
-            if (saludEnemigo != null) saludEnemigo.RecibirDanio(dano);
+            if (saludEnemigo != null) saludEnemigo.RecibirDano(dano);
 
             movimientoEnemigo movEnemigo = objetoTocado.GetComponent<movimientoEnemigo>();
             if (movEnemigo != null) movEnemigo.AplicarEmpujon(transform.right, fuerzaEmpujon);
@@ -43,7 +43,7 @@ public class Bala : MonoBehaviour
         else if (!esBalaDeJugador && objetoTocado.CompareTag("Player"))
         {
             Salud saludJugador = objetoTocado.GetComponent<Salud>();
-            if (saludJugador != null) saludJugador.RecibirDanio(dano);
+            if (saludJugador != null) saludJugador.RecibirDano(dano);
 
             MovimientoJugador movJugador = objetoTocado.GetComponent<MovimientoJugador>();
             if (movJugador != null) movJugador.AplicarEmpujon(transform.right, fuerzaEmpujon);
@@ -52,7 +52,7 @@ public class Bala : MonoBehaviour
         else if (objetoTocado.CompareTag("Destruible"))
         {
             Salud saludMueble = objetoTocado.GetComponent<Salud>();
-            if (saludMueble != null) saludMueble.RecibirDanio(dano);
+            if (saludMueble != null) saludMueble.RecibirDano(dano);
         }
 
         Destroy(gameObject);

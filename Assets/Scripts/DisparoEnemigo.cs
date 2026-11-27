@@ -11,15 +11,21 @@ public class DisparoEnemigo : MonoBehaviour
     public bool usaEscopeta = false;
     public int perdigones = 5;
     public float dispersion = 25f;
-    public float alcancePerdigon = 0.45f; // Tiempo de vida de los perdigones para que no crucen todo el mapa
+    public float alcancePerdigon = 0.45f;
+
+    [Header("Sonido")]
+    public AudioClip sonidoDisparo;
 
     private Transform objetivoJugador;
     private float siguienteDisparo = 0f;
     private IAEnemigo ia;
+    private AudioSource audioSource;
 
     void Start()
     {
         ia = GetComponent<IAEnemigo>();
+        audioSource = GetComponent<AudioSource>();
+
         GameObject jugador = GameObject.FindGameObjectWithTag("Player");
         if (jugador != null) objetivoJugador = jugador.transform;
         siguienteDisparo = Time.time + 1f;
@@ -33,6 +39,13 @@ public class DisparoEnemigo : MonoBehaviour
 
         if (distancia <= rangoDisparo && Time.time >= siguienteDisparo)
         {
+            // Reproducimos el sonido del disparo con variación ligera de tono
+            if (audioSource != null && sonidoDisparo != null)
+            {
+                audioSource.pitch = Random.Range(0.9f, 1.1f);
+                audioSource.PlayOneShot(sonidoDisparo);
+            }
+
             if (usaEscopeta)
             {
                 DispararEscopeta();
@@ -41,6 +54,7 @@ public class DisparoEnemigo : MonoBehaviour
             {
                 Instantiate(balaEnemigoPrefab, puntoDisparo.position, puntoDisparo.rotation);
             }
+
             siguienteDisparo = Time.time + cadenciaDisparo;
         }
     }

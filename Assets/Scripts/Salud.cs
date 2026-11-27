@@ -4,17 +4,18 @@ using UnityEngine.SceneManagement;
 
 public class Salud : MonoBehaviour
 {
-    [Header("Botín al morir (Solo Enemigos)")]
-    public GameObject prefabDropPowerup;
-    [Range(0f, 100f)]
-    public float probabilidadDrop = 25f; // 25% de probabilidad de soltar mejora
-    public AudioClip sonidoDano;
     public int vidaMaxima = 3;
     [HideInInspector] public int vidaActual;
 
+    [Header("Efectos y Sonidos")]
+    public GameObject efectoMuertePrefab;
+    public AudioClip sonidoDano;
+    public AudioClip sonidoMuerte;
 
-    [Header("Efectos al morir / romperse")]
-    public GameObject efectoMuertePrefab; // Arrastraremos aquí las partículas de explosión
+    [Header("Botín al morir (Solo Enemigos)")]
+    public GameObject prefabDropPowerup;
+    [Range(0f, 100f)]
+    public float probabilidadDrop = 25f;
 
     [Header("Solo para el Jugador (dejar vacío en enemigos)")]
     public Slider barraVidaUI;
@@ -32,11 +33,8 @@ public class Salud : MonoBehaviour
         }
     }
 
-
-    public void RecibirDanio(int cantidad)
+    public void RecibirDano(int cantidad)
     {
-        if (sonidoDano != null) AudioSource.PlayClipAtPoint(sonidoDano, transform.position);
-
         vidaActual -= cantidad;
 
         if (barraVidaUI != null)
@@ -48,7 +46,12 @@ public class Salud : MonoBehaviour
         {
             Morir();
         }
+        else
+        {
+            if (sonidoDano != null) AudioSource.PlayClipAtPoint(sonidoDano, Camera.main.transform.position, 1f);
+        }
     }
+
     public void Curar(int cantidad)
     {
         vidaActual = Mathf.Min(vidaActual + cantidad, vidaMaxima);
@@ -66,10 +69,10 @@ public class Salud : MonoBehaviour
         }
     }
 
-
     void Morir()
     {
-        // Si tiene un efecto de partículas asignado, lo soltamos justo donde muere
+        if (sonidoMuerte != null) AudioSource.PlayClipAtPoint(sonidoMuerte, Camera.main.transform.position, 1f);
+
         if (efectoMuertePrefab != null)
         {
             Instantiate(efectoMuertePrefab, transform.position, Quaternion.identity);
@@ -81,7 +84,6 @@ public class Salud : MonoBehaviour
             {
                 panelGameOver.SetActive(true);
             }
-            Time.timeScale = 0f;
             gameObject.SetActive(false);
         }
         else
@@ -90,7 +92,6 @@ public class Salud : MonoBehaviour
             {
                 Instantiate(prefabDropPowerup, transform.position, Quaternion.identity);
             }
-
             Destroy(gameObject);
         }
     }
@@ -99,7 +100,7 @@ public class Salud : MonoBehaviour
     {
         if (ProgresoJugador.instancia != null) Destroy(ProgresoJugador.instancia.gameObject);
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Planta1"); // Siempre reinicia desde el piso 1
+        SceneManager.LoadScene("Planta1");
     }
-
 }
+
