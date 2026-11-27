@@ -149,6 +149,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ccbba48d84c6974498ffa4ac6585b8d, type: 2}
   - {fileID: 11400000, guid: 1206890d57f68cd4b8e649ed8c68d919, type: 2}
   - {fileID: 11400000, guid: b4f931b4fc4cf1a439b3fa0b626e9c6d, type: 2}
+  radioSeparacion: 0.7
+  velocidadSeparacion: 3
+  capaObstaculos:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &4208019848646873405
 MonoBehaviour:
   m_ObjectHideFlags: 0

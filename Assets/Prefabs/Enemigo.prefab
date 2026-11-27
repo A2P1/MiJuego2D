@@ -327,7 +327,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Salud
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
   probabilidadDrop: 75
-  vidaMaxima: 10
+  vidaMaxima: 30
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 8390fdf26b309b2469cf9adb9dbcffe3, type: 3}
   barraVidaUI: {fileID: 0}
@@ -347,10 +347,10 @@ MonoBehaviour:
   balaEnemigoPrefab: {fileID: 3592204403263607605, guid: 7179e16fd2b46b3408059e669c73abb2, type: 3}
   puntoDisparo: {fileID: 5984587190522388997}
   cadenciaDisparo: 1
-  rangoDisparo: 15
+  rangoDisparo: 20
   usaEscopeta: 0
-  perdigones: 5
-  dispersion: 25
+  perdigones: 10
+  dispersion: 50
   alcancePerdigon: 0.45
 --- !u!114 &6049730409906507383
 MonoBehaviour:
@@ -365,8 +365,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IAEnemigo
   estadoActual: 0
-  distanciaVision: 9
-  anguloVision: 110
+  distanciaVision: 8
+  anguloVision: 147
   capaObstaculos:
     serializedVersion: 2
     m_Bits: 64
@@ -414,6 +414,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   distanciaMaximaVista: 12
+  duracionMemoria: 5
+  recordarParaSiempre: 0
 --- !u!1 &8039453652545017864
 GameObject:
   m_ObjectHideFlags: 0

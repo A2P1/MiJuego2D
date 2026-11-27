@@ -8,7 +8,7 @@ public class Salud : MonoBehaviour
     public GameObject prefabDropPowerup;
     [Range(0f, 100f)]
     public float probabilidadDrop = 25f; // 25% de probabilidad de soltar mejora
-
+    public AudioClip sonidoDano;
     public int vidaMaxima = 3;
     [HideInInspector] public int vidaActual;
 
@@ -35,6 +35,8 @@ public class Salud : MonoBehaviour
 
     public void RecibirDanio(int cantidad)
     {
+        if (sonidoDano != null) AudioSource.PlayClipAtPoint(sonidoDano, transform.position);
+
         vidaActual -= cantidad;
 
         if (barraVidaUI != null)

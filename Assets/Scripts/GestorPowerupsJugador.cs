@@ -4,6 +4,9 @@ public class GestorPowerupsJugador : MonoBehaviour
 {
     private Salud salud;
     public GameObject prefabTextoFlotante; // Aquí arrastraremos el Prefab TextoFlotante
+    public AudioClip sonidoPowerup;
+    private AudioSource audioSource;
+
 
     private MovimientoJugador movimiento;
     private DisparoJugador disparo;
@@ -15,6 +18,7 @@ public class GestorPowerupsJugador : MonoBehaviour
         movimiento = GetComponent<MovimientoJugador>();
         disparo = GetComponent<DisparoJugador>();
         ruido = GetComponent<SistemaRuido>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void AplicarPowerup(DatosPowerup powerup)
@@ -80,6 +84,11 @@ public class GestorPowerupsJugador : MonoBehaviour
                 scriptTexto.ConfigurarTexto(powerup.nombrePowerup, powerup.colorFicha);
             }
         }
+        if (audioSource != null && sonidoPowerup != null)
+        {
+            audioSource.PlayOneShot(sonidoPowerup);
+        }
+
 
 
         Debug.Log("¡Powerup equipado!: " + powerup.nombrePowerup);

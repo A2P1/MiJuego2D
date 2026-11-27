@@ -17,13 +17,19 @@ public class movimientoEnemigo : MonoBehaviour
         agente = GetComponent<NavMeshAgent>();
         ia = GetComponent<IAEnemigo>();
 
-        // Estas dos líneas son OBLIGATORIAS en 2D para que el NavMeshAgent no gire el sprite en 3D
         agente.updateRotation = false;
         agente.updateUpAxis = false;
+
+        // Si nace unos milímetros fuera del NavMesh azul, lo enganchamos al suelo caminable más cercano
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+        {
+            agente.Warp(hit.position);
+        }
     }
 
     void Update()
     {
+        if (agente == null || !agente.isOnNavMesh) return;
         // 1. Si acaba de recibir el empujón de una bala
         if (tiempoAturdido > 0)
         {

@@ -13,6 +13,11 @@ public class DisparoJugador : MonoBehaviour
     private float multiplicadorDanoArma = 1f; // 1 = daño normal, 0.5 = mitad de daño
 
     public int bonusDano = 0;
+    [Header("Sonidos")]
+    public AudioClip sonidoPistola;
+    public AudioClip sonidoEscopeta;
+    private AudioSource audioSource;
+
 
     [Header("Configuración Escopeta")]
     public int perdigonesEscopeta = 5;    // Cuántas balas dispara de golpe
@@ -23,6 +28,8 @@ public class DisparoJugador : MonoBehaviour
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+
         sistemaRuido = GetComponent<SistemaRuido>();
     }
 
@@ -45,13 +52,18 @@ public class DisparoJugador : MonoBehaviour
 
         if (quiereDisparar)
         {
+            // Variamos ligeramente el tono de forma segura antes de disparar
+            if (audioSource != null) audioSource.pitch = Random.Range(0.92f, 1.08f);
+
             if (armaActual == TipoArma.Escopeta)
             {
                 DispararEscopeta();
+                if (audioSource != null && sonidoEscopeta != null) audioSource.PlayOneShot(sonidoEscopeta);
             }
             else
             {
                 DispararUnaBala(puntoDisparo.rotation);
+                if (audioSource != null && sonidoPistola != null) audioSource.PlayOneShot(sonidoPistola);
             }
 
             siguienteDisparo = Time.time + cadenciaDisparo;
@@ -61,6 +73,7 @@ public class DisparoJugador : MonoBehaviour
                 sistemaRuido.EmitirRuidoDisparo();
             }
         }
+
     }
 
     void DispararUnaBala(Quaternion rotacionBala)
