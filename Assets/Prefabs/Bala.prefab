@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe69a1f185ade4b4c8f8896cb44536ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bala
-  velocidad: 20
+  velocidad: 15
   tiempoVida: 1
   dano: 6
   fuerzaEmpujon: 3

@@ -435,7 +435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0030f9926aa6754392bc7fc76204626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
-  vidaMaxima: 20
+  vidaMaxima: 30
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 50d4e59cea576534fb316b6163ac7112, type: 3}
   sonidoDano: {fileID: 8300000, guid: 7844d5174bdda564fa68fb32aabfeaab, type: 3}

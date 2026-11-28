@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6401352920331665740}
   - component: {fileID: 6544570663369282321}
   - component: {fileID: 4208019848646873405}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DropPowerup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,6 +149,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ccbba48d84c6974498ffa4ac6585b8d, type: 2}
   - {fileID: 11400000, guid: 1206890d57f68cd4b8e649ed8c68d919, type: 2}
   - {fileID: 11400000, guid: b4f931b4fc4cf1a439b3fa0b626e9c6d, type: 2}
+  - {fileID: 11400000, guid: cb97ccd427136de429c453f19c55514f, type: 2}
   radioSeparacion: 0.7
   velocidadSeparacion: 3
   capaObstaculos:

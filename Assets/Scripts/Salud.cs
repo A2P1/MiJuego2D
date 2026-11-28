@@ -6,6 +6,8 @@ public class Salud : MonoBehaviour
 {
     public int vidaMaxima = 3;
     [HideInInspector] public int vidaActual;
+    private bool yaMuerto = false;
+
 
     [Header("Efectos y Sonidos")]
     public GameObject efectoMuertePrefab;
@@ -35,6 +37,8 @@ public class Salud : MonoBehaviour
 
     public void RecibirDano(int cantidad)
     {
+        if (yaMuerto) return; // Si ya murió en este mismo fotograma por otro perdigón, ignoramos el resto
+
         vidaActual -= cantidad;
 
         if (barraVidaUI != null)
@@ -71,6 +75,7 @@ public class Salud : MonoBehaviour
 
     void Morir()
     {
+        yaMuerto = true;
         if (sonidoMuerte != null) AudioSource.PlayClipAtPoint(sonidoMuerte, Camera.main.transform.position, 1f);
 
         if (efectoMuertePrefab != null)

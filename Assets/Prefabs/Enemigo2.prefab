@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0030f9926aa6754392bc7fc76204626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
-  vidaMaxima: 150
+  vidaMaxima: 300
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 8390fdf26b309b2469cf9adb9dbcffe3, type: 3}
   sonidoDano: {fileID: 0}
@@ -352,7 +352,7 @@ MonoBehaviour:
   cadenciaDisparo: 2.2
   rangoDisparo: 12
   usaEscopeta: 1
-  perdigones: 5
+  perdigones: 10
   dispersion: 50
   alcancePerdigon: 1
   sonidoDisparo: {fileID: 0}

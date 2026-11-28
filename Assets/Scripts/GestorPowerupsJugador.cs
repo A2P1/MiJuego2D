@@ -44,12 +44,9 @@ public class GestorPowerupsJugador : MonoBehaviour
                 break;
 
             case DatosPowerup.TipoMejora.CadenciaDisparo:
-                if (disparo != null)
-                {
-                    // Reducimos el tiempo entre balas (con un mínimo de 0.05s para no romperlo)
-                    disparo.cadenciaDisparo = Mathf.Max(0.05f, disparo.cadenciaDisparo - powerup.valor);
-                }
+                if (disparo != null) disparo.MejorarCadencia(powerup.valor);
                 break;
+
 
             case DatosPowerup.TipoMejora.DanoBala:
                 if (disparo != null) disparo.bonusDano += Mathf.RoundToInt(powerup.valor);

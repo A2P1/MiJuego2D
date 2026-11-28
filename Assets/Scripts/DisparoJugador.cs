@@ -13,6 +13,9 @@ public class DisparoJugador : MonoBehaviour
     private float multiplicadorDanoArma = 1f; // 1 = daño normal, 0.5 = mitad de daño
 
     public int bonusDano = 0;
+    public float bonusCadencia = 0f; // Tiempo acumulado que se resta a la espera entre disparos
+    private float cadenciaBaseArma = 0.25f;
+
     [Header("Sonidos")]
     public AudioClip sonidoPistola;
     public AudioClip sonidoEscopeta;
@@ -31,6 +34,8 @@ public class DisparoJugador : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
 
         sistemaRuido = GetComponent<SistemaRuido>();
+        cadenciaBaseArma = cadenciaDisparo;
+
     }
 
     void Update()
@@ -113,18 +118,33 @@ public class DisparoJugador : MonoBehaviour
         }
     }
 
+    public void MejorarCadencia(float reduccion)
+    {
+        bonusCadencia += reduccion;
+        RecalcularCadencia();
+    }
+
+    void RecalcularCadencia()
+    {
+        // Restamos el bonus acumulado a la velocidad base del arma que lleves puesta
+        cadenciaDisparo = Mathf.Max(0.05f, cadenciaBaseArma - bonusCadencia);
+    }
+
     public void EquiparMetralleta(float nuevaCadencia)
     {
         armaActual = TipoArma.Metralleta;
-        cadenciaDisparo = nuevaCadencia;
-        multiplicadorDanoArma = 0.3f; // Hace la mitad de daño por bala (pero mínimo 1)
+        cadenciaBaseArma = nuevaCadencia;
+        multiplicadorDanoArma = 0.5f;
+        RecalcularCadencia(); // Mantiene las mejoras de cadencia que ya tuvieras
     }
 
     public void EquiparEscopeta(float nuevaCadencia)
     {
         armaActual = TipoArma.Escopeta;
-        cadenciaDisparo = nuevaCadencia;
-        multiplicadorDanoArma = 0.5f; // Vuelve a hacer el 100% de daño por perdigón
+        cadenciaBaseArma = nuevaCadencia;
+        multiplicadorDanoArma = 0.5f;
+        RecalcularCadencia(); // Mantiene las mejoras de cadencia que ya tuvieras
     }
+
 
 }

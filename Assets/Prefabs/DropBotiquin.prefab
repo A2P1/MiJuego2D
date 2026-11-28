@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6401352920331665740}
   - component: {fileID: 6544570663369282321}
   - component: {fileID: 6203751849803862524}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DropBotiquin
   m_TagString: Untagged
   m_Icon: {fileID: 0}

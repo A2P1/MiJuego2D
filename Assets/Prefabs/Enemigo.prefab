@@ -332,7 +332,7 @@ MonoBehaviour:
   sonidoDano: {fileID: 8300000, guid: d378a08c6ad0e98469bb4e4745414da3, type: 3}
   sonidoMuerte: {fileID: 8300000, guid: d378a08c6ad0e98469bb4e4745414da3, type: 3}
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
-  probabilidadDrop: 75
+  probabilidadDrop: 100
   barraVidaUI: {fileID: 0}
   panelGameOver: {fileID: 0}
 --- !u!114 &410893481521108613
