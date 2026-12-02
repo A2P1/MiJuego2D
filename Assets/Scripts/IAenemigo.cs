@@ -5,23 +5,25 @@ public class IAEnemigo : MonoBehaviour
     public enum Estado { Vigilando, Investigando, Combate }
     public Estado estadoActual = Estado.Vigilando;
 
-    [Header("Sentidos")]
-    public float distanciaVision = 9f;      // Qué tan lejos ve
+    [Header("Sentidos y Táctica")]
+    public float distanciaVision = 9f;
     [Range(0, 360)]
-    public float anguloVision = 110f;       // Amplitud de su cono de visión (110 grados)
-    public LayerMask capaObstaculos;        // Aquí elegiremos "Obstaculos" (Paredes)
-    public float memoriaCombate = 5f;       // Segundos que sigue persiguiéndote tras perderte de vista
+    public float anguloVision = 110f;
+    public LayerMask capaObstaculos;
+    public float memoriaCombate = 5f;
+    public float radioLlamadaRefuerzos = 10f; // Distancia a la que avisa a sus compañeros por radio
 
     [Header("Icono de Alerta")]
-    public GameObject objetoIconoAlerta;    // El objeto hijo "IconoAlerta" encima de su cabeza
-    public SpriteRenderer spriteIcono;      // El SpriteRenderer de "IconoAlerta"
-    public Sprite iconoDuda;                // Opcional: para cuando dibujes tu "?"
-    public Sprite iconoPeligro;             // Opcional: para cuando dibujes tu "!"
+    public GameObject objetoIconoAlerta;
+    public SpriteRenderer spriteIcono;
+    public Sprite iconoDuda;
+    public Sprite iconoPeligro;
 
-    [HideInInspector] public Vector2 puntoDeInteres; // Último lugar donde te vio o te oyó
+    [HideInInspector] public Vector2 puntoDeInteres;
     private Transform objetivoJugador;
     private SistemaRuido ruidoJugador;
     private float tiempoBuscando = 0f;
+    private float siguienteLlamadaRadio = 0f;
 
     void Start()
     {
@@ -37,34 +39,39 @@ public class IAEnemigo : MonoBehaviour
     {
         if (objetivoJugador == null) return;
 
-        // 1. Si nos VE directamente, entra en Combate y reinicia los 5 segundos de persecución
+        // 1. Si nos VE directamente, entra en Combate, reinicia memoria y pide refuerzos por radio
         if (PuedeVerAlJugador())
         {
             estadoActual = Estado.Combate;
             puntoDeInteres = objetivoJugador.position;
             tiempoBuscando = memoriaCombate;
+
+            if (Time.time >= siguienteLlamadaRadio)
+            {
+                PedirRefuerzos();
+                siguienteLlamadaRadio = Time.time + 3f; // Avisa cada 3 segundos mientras te ve
+            }
         }
-        // 2. Si ya estaba en Combate, mantiene la persecución activa durante los 5 segundos aunque te alejes
+        // 2. Si estaba en Combate, mantiene la persecución durante 5 segundos aunque te pierdas de vista
         else if (estadoActual == Estado.Combate)
         {
             tiempoBuscando -= Time.deltaTime;
-            puntoDeInteres = objetivoJugador.position; // Sigue rastreando tu posición mientras dura la alerta roja
+            puntoDeInteres = objetivoJugador.position;
 
             if (tiempoBuscando <= 0)
             {
-                // Pasados los 5 segundos sin verte, baja a Investigar la última posición durante 3s
                 estadoActual = Estado.Investigando;
                 tiempoBuscando = 3f;
             }
         }
-        // 3. Si NO estaba en Combate y nos OYE, pasa a Investigar el ruido
+        // 3. Si NO estaba en Combate y nos OYE, pasa a Investigar
         else if (PuedeOirAlJugador())
         {
             estadoActual = Estado.Investigando;
             puntoDeInteres = objetivoJugador.position;
             tiempoBuscando = 4f;
         }
-        // 4. Si estaba Investigando y ya no oye nada, agota el tiempo y vuelve a Vigilar
+        // 4. Si estaba Investigando y agota el tiempo, vuelve a Patrullar (Vigilando)
         else if (estadoActual == Estado.Investigando)
         {
             tiempoBuscando -= Time.deltaTime;
@@ -75,6 +82,30 @@ public class IAEnemigo : MonoBehaviour
         }
 
         ActualizarIconoAlerta();
+    }
+
+    // Avisa a los enemigos cercanos para que vengan a apoyar al tiroteo
+    void PedirRefuerzos()
+    {
+        Collider2D[] cercanos = Physics2D.OverlapCircleAll(transform.position, radioLlamadaRefuerzos);
+        foreach (Collider2D col in cercanos)
+        {
+            if (col.gameObject == gameObject) continue;
+
+            IAEnemigo aliado = col.GetComponent<IAEnemigo>();
+            // Si el compañero estaba tranquilo o investigando otra cosa, acude hacia el jugador
+            if (aliado != null && aliado.estadoActual != Estado.Combate)
+            {
+                aliado.RecibirAvisoRadio(objetivoJugador.position);
+            }
+        }
+    }
+
+    public void RecibirAvisoRadio(Vector2 posicionAmenaza)
+    {
+        estadoActual = Estado.Investigando;
+        puntoDeInteres = posicionAmenaza;
+        tiempoBuscando = 5f;
     }
 
     bool PuedeVerAlJugador()
@@ -124,17 +155,5 @@ public class IAEnemigo : MonoBehaviour
             }
         }
     }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, distanciaVision);
-
-        Vector3 limiteIzq = Quaternion.Euler(0, 0, anguloVision / 2f) * transform.right * distanciaVision;
-        Vector3 limiteDer = Quaternion.Euler(0, 0, -anguloVision / 2f) * transform.right * distanciaVision;
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(transform.position, transform.position + limiteIzq);
-        Gizmos.DrawLine(transform.position, transform.position + limiteDer);
-    }
 }
+

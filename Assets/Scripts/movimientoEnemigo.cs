@@ -1,16 +1,23 @@
 using UnityEngine;
-using UnityEngine.AI; // Necesario para usar NavMeshAgent
+using UnityEngine.AI;
 
 public class movimientoEnemigo : MonoBehaviour
 {
-    public float velocidadPatrulla = 2.2f;
-    public float velocidadCombate = 3.8f;
-    public float distanciaFrenado = 4f;
+    [Header("Velocidades y Distancias")]
+    public float velocidadPatrulla = 1.6f;     // Camina despacio mientras vigila
+    public float velocidadPersecucion = 3.2f;  // Corre rápido al investigar o combatir
+    public float distanciaFrenado = 4.5f;      // Distancia ideal para disparar
+    public float distanciaRetroceso = 2.5f;    // Si te acercas más de esto, retrocede disparando
+    public float velocidadGiro = 8f;
+
+    [Header("Patrulla")]
+    public float radioPatrulla = 5f;
+    public float pausaEntrePuntos = 2f;
 
     private NavMeshAgent agente;
     private IAEnemigo ia;
-    private float tiempoAturdido = 0f;
-    private Vector2 velocidadEmpujon;
+    private Vector2 empujeActual;
+    private float temporizadorPausa = 0f;
 
     void Start()
     {
@@ -20,71 +27,109 @@ public class movimientoEnemigo : MonoBehaviour
         agente.updateRotation = false;
         agente.updateUpAxis = false;
 
-        // Si nace unos milímetros fuera del NavMesh azul, lo enganchamos al suelo caminable más cercano
         if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
         {
             agente.Warp(hit.position);
         }
+        temporizadorPausa = Random.Range(0.5f, 2f); // Desfasamos las pausas para que no se muevan todos a la vez
     }
 
     void Update()
     {
         if (agente == null || !agente.isOnNavMesh) return;
-        // 1. Si acaba de recibir el empujón de una bala
-        if (tiempoAturdido > 0)
+
+        // 1. Si recibe el impacto de una bala, aplicamos el retroceso físico
+        if (empujeActual.magnitude > 0.2f)
         {
-            tiempoAturdido -= Time.deltaTime;
-            agente.isStopped = true;
-            transform.position += (Vector3)velocidadEmpujon * Time.deltaTime;
+            agente.Move(empujeActual * Time.deltaTime);
+            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 10f * Time.deltaTime);
             return;
         }
 
-        // 2. Si está vigilando sin saber nada de ti, se queda quieto
-        if (ia == null || ia.estadoActual == IAEnemigo.Estado.Vigilando)
-        {
-            agente.isStopped = true;
-            return;
-        }
-
-        agente.isStopped = false;
-
-        // 3. Ajustamos velocidad y distancia de frenado según si investiga un ruido o te dispara
-        if (ia.estadoActual == IAEnemigo.Estado.Combate)
-        {
-            agente.speed = velocidadCombate;
-            agente.stoppingDistance = distanciaFrenado;
-        }
-        else
+        // 2. ESTADO VIGILANDO: Patrulla tranquila por la zona
+        if (ia.estadoActual == IAEnemigo.Estado.Vigilando)
         {
             agente.speed = velocidadPatrulla;
-            agente.stoppingDistance = 0.4f;
+
+            // Si ya llegó a su punto de patrulla (o no tiene camino), espera un poco y elige otro
+            if (!agente.pathPending && agente.remainingDistance <= 0.4f)
+            {
+                agente.isStopped = true;
+                temporizadorPausa -= Time.deltaTime;
+
+                if (temporizadorPausa <= 0f)
+                {
+                    ElegirNuevoPuntoPatrulla();
+                    temporizadorPausa = Random.Range(pausaEntrePuntos * 0.7f, pausaEntrePuntos * 1.4f);
+                }
+            }
+            else
+            {
+                agente.isStopped = false;
+                // Mira hacia donde camina
+                if (agente.velocity.sqrMagnitude > 0.1f)
+                {
+                    GirarHacia((Vector2)transform.position + (Vector2)agente.velocity);
+                }
+            }
+            return;
         }
 
-        // 4. Le decimos al navegador que calcule la ruta rodeando paredes hasta el punto de interés
-        agente.SetDestination(ia.puntoDeInteres);
+        // 3. ESTADOS INVESTIGANDO O COMBATE
+        agente.speed = velocidadPersecucion;
+        float distanciaAlObjetivo = Vector2.Distance(transform.position, ia.puntoDeInteres);
 
-        // 5. Rotamos el sprite del enemigo hacia donde está caminando (o hacia ti si está en combate)
-        Vector2 direccionMirada;
-        if (ia.estadoActual == IAEnemigo.Estado.Combate)
+        // En Combate, si te pegas mucho a él (ej. vas con escopeta), intenta retroceder un poco
+        if (ia.estadoActual == IAEnemigo.Estado.Combate && distanciaAlObjetivo < distanciaRetroceso)
         {
-            direccionMirada = ia.puntoDeInteres - (Vector2)transform.position;
+            agente.isStopped = false;
+            Vector2 direccionOpuesta = ((Vector2)transform.position - ia.puntoDeInteres).normalized;
+            Vector2 puntoRetroceso = (Vector2)transform.position + direccionOpuesta * 2f;
+
+            if (NavMesh.SamplePosition(puntoRetroceso, out NavMeshHit hitRetro, 1.5f, NavMesh.AllAreas))
+            {
+                agente.SetDestination(hitRetro.position);
+            }
         }
+        // Si está lejos, avanza hacia ti o hacia el ruido
+        else if (distanciaAlObjetivo > distanciaFrenado || ia.estadoActual == IAEnemigo.Estado.Investigando)
+        {
+            agente.isStopped = false;
+            agente.SetDestination(ia.puntoDeInteres);
+        }
+        // Si está a distancia óptima de disparo, se detiene y apunta
         else
         {
-            // Mira hacia el siguiente pasillo/esquina por donde va caminando
-            direccionMirada = (Vector2)agente.velocity;
+            agente.isStopped = true;
         }
 
-        if (direccionMirada.sqrMagnitude > 0.01f)
+        GirarHacia(ia.puntoDeInteres);
+    }
+
+    void ElegirNuevoPuntoPatrulla()
+    {
+        Vector2 puntoAleatorio = (Vector2)transform.position + Random.insideUnitCircle * radioPatrulla;
+        if (NavMesh.SamplePosition(puntoAleatorio, out NavMeshHit hit, radioPatrulla, NavMesh.AllAreas))
         {
-            float angulo = Mathf.Atan2(direccionMirada.y, direccionMirada.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, angulo);
+            agente.isStopped = false;
+            agente.SetDestination(hit.position);
         }
     }
 
-    public void AplicarEmpujon(Vector2 direccionImpacto, float fuerza)
+    void GirarHacia(Vector2 destino)
     {
-        tiempoAturdido = 0.1f;
-        velocidadEmpujon = direccionImpacto.normalized * fuerza;
+        Vector2 direccion = destino - (Vector2)transform.position;
+        if (direccion.sqrMagnitude > 0.01f)
+        {
+            float angulo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
+            Quaternion rotacionObjetivo = Quaternion.Euler(0, 0, angulo);
+            transform.rotation = Quaternion.Slerp(transform.rotation, rotacionObjetivo, velocidadGiro * Time.deltaTime);
+        }
+    }
+
+    public void AplicarEmpujon(Vector2 direccion, float fuerza)
+    {
+        empujeActual = direccion.normalized * fuerza;
     }
 }
+

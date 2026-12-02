@@ -312,8 +312,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::movimientoEnemigo
   velocidadPatrulla: 2
-  velocidadCombate: 3.5
+  velocidadPersecucion: 3.2
   distanciaFrenado: 5
+  distanciaRetroceso: 1
+  velocidadGiro: 8
+  radioPatrulla: 5
+  pausaEntrePuntos: 2
 --- !u!114 &6868295568504852368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -375,6 +379,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   memoriaCombate: 5
+  radioLlamadaRefuerzos: 10
   objetoIconoAlerta: {fileID: 9073968947879201497}
   spriteIcono: {fileID: 2283514857759877255}
   iconoDuda: {fileID: 0}
