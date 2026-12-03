@@ -13,6 +13,9 @@ public class Salud : MonoBehaviour
     public GameObject efectoMuertePrefab;
     public AudioClip sonidoDano;
     public AudioClip sonidoMuerte;
+    [Range(0f, 1f)] public float volumenSonidos = 0.5f;
+    private static float ultimoSonidoDano = 0f; // Evita que varios perdigones saturen el audio
+
 
     [Header("Botín al morir (Solo Enemigos)")]
     public GameObject prefabDropPowerup;
@@ -52,7 +55,13 @@ public class Salud : MonoBehaviour
         }
         else
         {
-            if (sonidoDano != null) AudioSource.PlayClipAtPoint(sonidoDano, Camera.main.transform.position, 1f);
+            // Dentro de RecibirDano(), en el bloque else:
+            if (sonidoDano != null && Time.time - ultimoSonidoDano > 0.08f)
+            {
+                AudioSource.PlayClipAtPoint(sonidoDano, Camera.main.transform.position, volumenSonidos);
+                ultimoSonidoDano = Time.time;
+            }
+
         }
     }
 
@@ -76,7 +85,7 @@ public class Salud : MonoBehaviour
     void Morir()
     {
         yaMuerto = true;
-        if (sonidoMuerte != null) AudioSource.PlayClipAtPoint(sonidoMuerte, Camera.main.transform.position, 1f);
+        if (sonidoMuerte != null) AudioSource.PlayClipAtPoint(sonidoMuerte, Camera.main.transform.position, volumenSonidos);
 
         if (efectoMuertePrefab != null)
         {

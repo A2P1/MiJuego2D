@@ -317,7 +317,7 @@ MonoBehaviour:
   distanciaRetroceso: 1
   velocidadGiro: 8
   radioPatrulla: 5
-  pausaEntrePuntos: 2
+  pausaEntrePuntos: 1
 --- !u!114 &6868295568504852368
 MonoBehaviour:
   m_ObjectHideFlags: 0

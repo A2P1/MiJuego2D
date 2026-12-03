@@ -5,6 +5,7 @@ public class GestorPowerupsJugador : MonoBehaviour
     private Salud salud;
     public GameObject prefabTextoFlotante; // Aquí arrastraremos el Prefab TextoFlotante
     public AudioClip sonidoPowerup;
+    [Range(0f, 1f)] public float volumenPowerup = 0.4f;
     private AudioSource audioSource;
 
 
@@ -83,7 +84,7 @@ public class GestorPowerupsJugador : MonoBehaviour
         }
         if (audioSource != null && sonidoPowerup != null)
         {
-            audioSource.PlayOneShot(sonidoPowerup);
+            audioSource.PlayOneShot(sonidoPowerup, volumenPowerup);
         }
 
 

@@ -173,7 +173,7 @@ MonoBehaviour:
   velocidad: 15
   tiempoVida: 1
   dano: 6
-  fuerzaEmpujon: 0.5
+  fuerzaEmpujon: 2
   efectoImpactoPrefab: {fileID: 2428936071116424849, guid: 50d4e59cea576534fb316b6163ac7112, type: 3}
   esBalaDeJugador: 1
 --- !u!96 &-1707099539640576935

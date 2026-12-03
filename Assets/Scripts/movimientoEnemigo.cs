@@ -6,8 +6,7 @@ public class movimientoEnemigo : MonoBehaviour
     [Header("Velocidades y Distancias")]
     public float velocidadPatrulla = 1.6f;     // Camina despacio mientras vigila
     public float velocidadPersecucion = 3.2f;  // Corre rápido al investigar o combatir
-    public float distanciaFrenado = 4.5f;      // Distancia ideal para disparar
-    public float distanciaRetroceso = 2.5f;    // Si te acercas más de esto, retrocede disparando
+    public float distanciaFrenado = 4.5f;      // Distancia a la que se detiene para disparar
     public float velocidadGiro = 8f;
 
     [Header("Patrulla")]
@@ -31,18 +30,18 @@ public class movimientoEnemigo : MonoBehaviour
         {
             agente.Warp(hit.position);
         }
-        temporizadorPausa = Random.Range(0.5f, 2f); // Desfasamos las pausas para que no se muevan todos a la vez
+        temporizadorPausa = Random.Range(0.5f, 2f);
     }
 
     void Update()
     {
         if (agente == null || !agente.isOnNavMesh) return;
 
-        // 1. Si recibe el impacto de una bala, aplicamos el retroceso físico
-        if (empujeActual.magnitude > 0.2f)
+        // 1. Empujón recto hacia atrás al recibir el impacto de una bala
+        if (empujeActual.magnitude > 0.1f)
         {
             agente.Move(empujeActual * Time.deltaTime);
-            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 10f * Time.deltaTime);
+            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 12f * Time.deltaTime);
             return;
         }
 
@@ -51,7 +50,6 @@ public class movimientoEnemigo : MonoBehaviour
         {
             agente.speed = velocidadPatrulla;
 
-            // Si ya llegó a su punto de patrulla (o no tiene camino), espera un poco y elige otro
             if (!agente.pathPending && agente.remainingDistance <= 0.4f)
             {
                 agente.isStopped = true;
@@ -66,7 +64,6 @@ public class movimientoEnemigo : MonoBehaviour
             else
             {
                 agente.isStopped = false;
-                // Mira hacia donde camina
                 if (agente.velocity.sqrMagnitude > 0.1f)
                 {
                     GirarHacia((Vector2)transform.position + (Vector2)agente.velocity);
@@ -75,29 +72,15 @@ public class movimientoEnemigo : MonoBehaviour
             return;
         }
 
-        // 3. ESTADOS INVESTIGANDO O COMBATE
+        // 3. ESTADOS INVESTIGANDO O COMBATE: Avanza hasta distancia de disparo y se detiene
         agente.speed = velocidadPersecucion;
         float distanciaAlObjetivo = Vector2.Distance(transform.position, ia.puntoDeInteres);
 
-        // En Combate, si te pegas mucho a él (ej. vas con escopeta), intenta retroceder un poco
-        if (ia.estadoActual == IAEnemigo.Estado.Combate && distanciaAlObjetivo < distanciaRetroceso)
-        {
-            agente.isStopped = false;
-            Vector2 direccionOpuesta = ((Vector2)transform.position - ia.puntoDeInteres).normalized;
-            Vector2 puntoRetroceso = (Vector2)transform.position + direccionOpuesta * 2f;
-
-            if (NavMesh.SamplePosition(puntoRetroceso, out NavMeshHit hitRetro, 1.5f, NavMesh.AllAreas))
-            {
-                agente.SetDestination(hitRetro.position);
-            }
-        }
-        // Si está lejos, avanza hacia ti o hacia el ruido
-        else if (distanciaAlObjetivo > distanciaFrenado || ia.estadoActual == IAEnemigo.Estado.Investigando)
+        if (distanciaAlObjetivo > distanciaFrenado || ia.estadoActual == IAEnemigo.Estado.Investigando)
         {
             agente.isStopped = false;
             agente.SetDestination(ia.puntoDeInteres);
         }
-        // Si está a distancia óptima de disparo, se detiene y apunta
         else
         {
             agente.isStopped = true;
@@ -127,9 +110,9 @@ public class movimientoEnemigo : MonoBehaviour
         }
     }
 
-    public void AplicarEmpujon(Vector2 direccion, float fuerza)
+    public void AplicarEmpujon(Vector2 direccionBala, float fuerza)
     {
-        empujeActual = direccion.normalized * fuerza;
+        // Empuja recto en la dirección de la bala
+        empujeActual = direccionBala.normalized * fuerza;
     }
 }
-
