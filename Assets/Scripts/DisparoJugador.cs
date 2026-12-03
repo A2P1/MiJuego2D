@@ -111,7 +111,7 @@ public class DisparoJugador : MonoBehaviour
             {
                 int danoCalculado = Mathf.RoundToInt((scriptBala.dano + bonusDano) * multiplicadorDanoArma);
                 scriptBala.dano = Mathf.Max(1, danoCalculado);
-                scriptBala.tiempoVida = 2f;
+                scriptBala.tiempoVida = 1f;
             }
         }
     }

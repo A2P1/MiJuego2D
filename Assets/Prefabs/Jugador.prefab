@@ -417,7 +417,7 @@ MonoBehaviour:
   armaActual: 0
   balaPrefab: {fileID: 3592204403263607605, guid: feaf67416f531f949a90dbdfd30c67c8, type: 3}
   puntoDisparo: {fileID: 4683263493065788008}
-  cadenciaDisparo: 0.5
+  cadenciaDisparo: 1
   bonusDano: 1
   multiplicadorCadencia: 1
   sonidoPistola: {fileID: 8300000, guid: ccb056d1688a9594ea843bc0b21044aa, type: 3}

@@ -13,10 +13,20 @@ public class movimientoEnemigo : MonoBehaviour
     public float radioPatrulla = 5f;
     public float pausaEntrePuntos = 2f;
 
+    [Header("Salto al recibir disparo")]
+    public float distanciaSalto = 1.0f;   // Cuánto se desplaza en total
+    public float duracionSalto = 0.15f;   // Lo rápido que lo hace
+
     private NavMeshAgent agente;
     private IAEnemigo ia;
-    private Vector2 empujeActual;
     private float temporizadorPausa = 0f;
+
+    // Estado del salto
+    private Vector2 direccionSalto;
+    private float tiempoSalto = 0f;
+    private bool saltando = false;
+    [Range(0f, 180f)]
+    public float anguloMaximo = 120f;
 
     void Start()
     {
@@ -37,16 +47,28 @@ public class movimientoEnemigo : MonoBehaviour
     {
         if (agente == null || !agente.isOnNavMesh) return;
 
-        // 1. Empujón suave sin que el NavMeshAgent pegue acelerones
-        if (empujeActual.magnitude > 0.05f)
+        // 1. SALTO CORTO con duración y distancia fijas
+        if (saltando)
         {
-            agente.isStopped = true;
-            agente.velocity = Vector3.zero; // Anulamos cualquier aceleración interna del NavMeshAgent
-            transform.position += (Vector3)(empujeActual * Time.deltaTime);
-            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 6f * Time.deltaTime);
+            float tAnterior = Mathf.Clamp01(tiempoSalto / duracionSalto);
+            tiempoSalto += Time.deltaTime;
+            float tActual = Mathf.Clamp01(tiempoSalto / duracionSalto);
+
+            // Ease-out: sale rápido y frena suave (sensación de "brinquito")
+            float progreso = EaseOut(tActual) - EaseOut(tAnterior);
+            agente.Move((Vector3)(direccionSalto * distanciaSalto * progreso));
+
+            if (ia.estadoActual != IAEnemigo.Estado.Vigilando)
+                GirarHacia(ia.puntoDeInteres);
+
+            if (tActual >= 1f)
+            {
+                saltando = false;
+                agente.ResetPath();
+                agente.isStopped = false;
+            }
             return;
         }
-
 
         // 2. ESTADO VIGILANDO: Patrulla tranquila por la zona
         if (ia.estadoActual == IAEnemigo.Estado.Vigilando)
@@ -113,15 +135,40 @@ public class movimientoEnemigo : MonoBehaviour
         }
     }
 
-    public void AplicarEmpujon(Vector2 direccionBala, float fuerza)
+    float EaseOut(float t)
     {
-        // Elegimos un ángulo al azar entre -75° (izquierda-atrás) y +75° (derecha-atrás)
-        float anguloAleatorio = Random.Range(-180f, 180f);
-
-        // Rotamos la dirección de la bala con ese ángulo para que nunca vaya hacia ti
-        Vector2 direccionAleatoria = Quaternion.Euler(0, 0, anguloAleatorio) * direccionBala.normalized;
-
-        empujeActual = direccionAleatoria * fuerza;
+        return 1f - (1f - t) * (1f - t);
     }
 
+    // Se mantiene la misma firma para no romper el script que lo llama.
+    // 'fuerza' ya no se usa; la distancia se controla con distanciaSalto.
+    public void AplicarEmpujon(Vector2 direccionBala, float fuerza)
+    {
+        bool encontrada = false;
+
+        // Probamos varias direcciones al azar y nos quedamos con la primera que no choque con una pared
+        for (int i = 0; i < 6; i++)
+        {
+            float angulo = Random.Range(-anguloMaximo, anguloMaximo);
+            Vector2 candidata = Quaternion.Euler(0, 0, angulo) * direccionBala.normalized;
+
+            Vector3 destino = transform.position + (Vector3)(candidata * distanciaSalto);
+
+            // NavMesh.Raycast devuelve true si hay un borde del NavMesh en medio
+            if (!NavMesh.Raycast(transform.position, destino, out NavMeshHit _, NavMesh.AllAreas))
+            {
+                direccionSalto = candidata;
+                encontrada = true;
+                break;
+            }
+        }
+
+        if (!encontrada) return; // Sin hueco libre para saltar, se queda donde está
+
+        tiempoSalto = 0f;
+        saltando = true;
+
+        agente.isStopped = true;
+        agente.velocity = Vector3.zero;
+    }
 }

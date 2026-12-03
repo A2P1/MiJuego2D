@@ -353,7 +353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DisparoEnemigo
   balaEnemigoPrefab: {fileID: 3592204403263607605, guid: 7179e16fd2b46b3408059e669c73abb2, type: 3}
   puntoDisparo: {fileID: 5984587190522388997}
-  cadenciaDisparo: 1
+  cadenciaDisparo: 2
   rangoDisparo: 20
   usaEscopeta: 0
   perdigones: 10
