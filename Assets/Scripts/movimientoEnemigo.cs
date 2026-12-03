@@ -37,13 +37,16 @@ public class movimientoEnemigo : MonoBehaviour
     {
         if (agente == null || !agente.isOnNavMesh) return;
 
-        // 1. Empujón recto hacia atrás al recibir el impacto de una bala
-        if (empujeActual.magnitude > 0.1f)
+        // 1. Empujón suave sin que el NavMeshAgent pegue acelerones
+        if (empujeActual.magnitude > 0.05f)
         {
-            agente.Move(empujeActual * Time.deltaTime);
-            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 12f * Time.deltaTime);
+            agente.isStopped = true;
+            agente.velocity = Vector3.zero; // Anulamos cualquier aceleración interna del NavMeshAgent
+            transform.position += (Vector3)(empujeActual * Time.deltaTime);
+            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 6f * Time.deltaTime);
             return;
         }
+
 
         // 2. ESTADO VIGILANDO: Patrulla tranquila por la zona
         if (ia.estadoActual == IAEnemigo.Estado.Vigilando)
@@ -112,7 +115,13 @@ public class movimientoEnemigo : MonoBehaviour
 
     public void AplicarEmpujon(Vector2 direccionBala, float fuerza)
     {
-        // Empuja recto en la dirección de la bala
-        empujeActual = direccionBala.normalized * fuerza;
+        // Elegimos un ángulo al azar entre -75° (izquierda-atrás) y +75° (derecha-atrás)
+        float anguloAleatorio = Random.Range(-180f, 180f);
+
+        // Rotamos la dirección de la bala con ese ángulo para que nunca vaya hacia ti
+        Vector2 direccionAleatoria = Quaternion.Euler(0, 0, anguloAleatorio) * direccionBala.normalized;
+
+        empujeActual = direccionAleatoria * fuerza;
     }
+
 }
