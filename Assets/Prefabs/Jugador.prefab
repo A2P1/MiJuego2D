@@ -419,8 +419,11 @@ MonoBehaviour:
   puntoDisparo: {fileID: 4683263493065788008}
   cadenciaDisparo: 0.5
   bonusDano: 1
+  multiplicadorCadencia: 1
   sonidoPistola: {fileID: 8300000, guid: ccb056d1688a9594ea843bc0b21044aa, type: 3}
+  volumenPistola: 0.4
   sonidoEscopeta: {fileID: 8300000, guid: ccb056d1688a9594ea843bc0b21044aa, type: 3}
+  volumenEscopeta: 0.5
   perdigonesEscopeta: 10
   dispersionEscopeta: 50
 --- !u!114 &3891134165193785699
@@ -435,11 +438,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0030f9926aa6754392bc7fc76204626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Salud
-  vidaMaxima: 30
+  vidaMaxima: 50
   vidaActual: 0
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 50d4e59cea576534fb316b6163ac7112, type: 3}
   sonidoDano: {fileID: 8300000, guid: 7844d5174bdda564fa68fb32aabfeaab, type: 3}
   sonidoMuerte: {fileID: 8300000, guid: bde472c8f03799a4cac4cd5d7ac16597, type: 3}
+  volumenSonidos: 0.5
   prefabDropPowerup: {fileID: 0}
   probabilidadDrop: 25
   barraVidaUI: {fileID: 0}
@@ -477,6 +481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorPowerupsJugador
   prefabTextoFlotante: {fileID: 0}
   sonidoPowerup: {fileID: 8300000, guid: 1e4dfc3c43bb9974bb36e5da0da2a217, type: 3}
+  volumenPowerup: 0.4
 --- !u!82 &5692318392313338444
 AudioSource:
   m_ObjectHideFlags: 0

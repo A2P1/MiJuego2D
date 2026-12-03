@@ -1,9 +1,11 @@
 using UnityEngine;
+using TMPro; // Necesario para actualizar el texto en pantalla
 
 public class EscaleraSalida : MonoBehaviour
 {
-    public string nombreSiguientePlanta = "Planta2"; // Nombre de la escena del siguiente piso
+    public string nombreSiguientePlanta = "Planta2";
     public UIEleccionPowerup uiEleccion;
+    public TextMeshProUGUI textoContadorEnemigos; // Arrastraremos aquí TextoEnemigosRestantes
 
     private SpriteRenderer sr;
     private bool estaAbierta = false;
@@ -12,17 +14,31 @@ public class EscaleraSalida : MonoBehaviour
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-        if (sr != null) sr.color = Color.red; // Empieza roja (bloqueada)
+        if (sr != null) sr.color = Color.red;
     }
 
     void Update()
     {
-        if (estaAbierta) return;
-
-        // Contamos cuántos objetos con el Tag "Enemy" quedan vivos en la escena
+        // Contamos cuántos enemigos siguen vivos en la escena
         GameObject[] enemigosVivos = GameObject.FindGameObjectsWithTag("Enemy");
+        int cantidad = enemigosVivos.Length;
 
-        if (enemigosVivos.Length == 0)
+        // Actualizamos el texto en pantalla
+        if (textoContadorEnemigos != null)
+        {
+            if (cantidad > 0)
+            {
+                textoContadorEnemigos.text = "Enemigos: " + cantidad;
+                textoContadorEnemigos.color = Color.white;
+            }
+            else
+            {
+                textoContadorEnemigos.text = "¡Planta despejada! Ve a la escalera";
+                textoContadorEnemigos.color = Color.green;
+            }
+        }
+
+        if (!estaAbierta && cantidad == 0)
         {
             AbrirEscalera();
         }
@@ -31,8 +47,7 @@ public class EscaleraSalida : MonoBehaviour
     void AbrirEscalera()
     {
         estaAbierta = true;
-        if (sr != null) sr.color = Color.green; // Se pone verde al despejar el piso
-        Debug.Log("¡Planta despejada! Escalera desbloqueada.");
+        if (sr != null) sr.color = Color.green;
     }
 
     void OnTriggerEnter2D(Collider2D otro)

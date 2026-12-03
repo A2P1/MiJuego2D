@@ -17,4 +17,4 @@ MonoBehaviour:
   icono: {fileID: 0}
   colorFicha: {r: 0, g: 1, b: 0.13914847, a: 1}
   tipo: 0
-  valor: 5
+  valor: 10
