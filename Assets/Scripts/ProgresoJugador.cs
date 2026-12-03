@@ -15,6 +15,7 @@ public class ProgresoJugador : MonoBehaviour
     private float cadenciaGuardada;
     private int bonusDanoGuardado;
     private float ruidoCaminarGuardado;
+    private float multiplicadorcadencia; // 1 = velocidad normal, 0.7 = 30% más rápido
     private float ruidoCorrerGuardado;
     private float ruidoDisparoGuardado;
 
@@ -64,6 +65,7 @@ public class ProgresoJugador : MonoBehaviour
             armaGuardada = disp.armaActual;
             cadenciaGuardada = disp.cadenciaDisparo;
             bonusDanoGuardado = disp.bonusDano;
+            multiplicadorcadencia = disp.multiplicadorCadencia;
         }
         if (ruido != null)
         {
@@ -105,10 +107,25 @@ public class ProgresoJugador : MonoBehaviour
         }
         if (disp != null)
         {
-            disp.armaActual = armaGuardada;
-            disp.cadenciaDisparo = cadenciaGuardada;
             disp.bonusDano = bonusDanoGuardado;
+            disp.multiplicadorCadencia = multiplicadorcadencia;
+            disp.armaActual = armaGuardada;
+
+            // Si llevabas metralleta o escopeta, reaplicamos su modo para mantener el multiplicador de daño (0.5f)
+            if (armaGuardada == DisparoJugador.TipoArma.Metralleta)
+            {
+                disp.EquiparMetralleta(cadenciaGuardada / multiplicadorcadencia);
+            }
+            else if (armaGuardada == DisparoJugador.TipoArma.Escopeta)
+            {
+                disp.EquiparEscopeta(cadenciaGuardada / multiplicadorcadencia);
+            }
+            else
+            {
+                disp.cadenciaDisparo = cadenciaGuardada;
+            }
         }
+
         if (ruido != null)
         {
             ruido.radioCaminarReal = ruidoCaminarGuardado;

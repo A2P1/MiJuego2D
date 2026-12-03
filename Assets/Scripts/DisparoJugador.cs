@@ -12,15 +12,15 @@ public class DisparoJugador : MonoBehaviour
     public float cadenciaDisparo = 0.25f;
     private float multiplicadorDanoArma = 1f; // 1 = daño normal, 0.5 = mitad de daño
 
+    [Header("Mejoras Acumuladas")]
     public int bonusDano = 0;
-    public float bonusCadencia = 0f; // Tiempo acumulado que se resta a la espera entre disparos
+    public float multiplicadorCadencia = 1f; // 1 = velocidad normal, 0.7 = 30% más rápido
     private float cadenciaBaseArma = 0.25f;
 
     [Header("Sonidos")]
     public AudioClip sonidoPistola;
     public AudioClip sonidoEscopeta;
     private AudioSource audioSource;
-
 
     [Header("Configuración Escopeta")]
     public int perdigonesEscopeta = 5;    // Cuántas balas dispara de golpe
@@ -32,10 +32,9 @@ public class DisparoJugador : MonoBehaviour
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
-
         sistemaRuido = GetComponent<SistemaRuido>();
         cadenciaBaseArma = cadenciaDisparo;
-
+        RecalcularCadencia();
     }
 
     void Update()
@@ -78,7 +77,6 @@ public class DisparoJugador : MonoBehaviour
                 sistemaRuido.EmitirRuidoDisparo();
             }
         }
-
     }
 
     void DispararUnaBala(Quaternion rotacionBala)
@@ -94,14 +92,12 @@ public class DisparoJugador : MonoBehaviour
 
     void DispararEscopeta()
     {
-        // Calculamos el ángulo inicial para repartir los perdigones en abanico
         float anguloInicial = -dispersionEscopeta / 2f;
         float pasoAngulo = dispersionEscopeta / (perdigonesEscopeta - 1);
 
         for (int i = 0; i < perdigonesEscopeta; i++)
         {
             float anguloActual = anguloInicial + (pasoAngulo * i);
-            // Añadimos una pequeñísima variación aleatoria para que se sienta más natural
             anguloActual += Random.Range(-3f, 3f);
 
             Quaternion rotacionPerdigon = puntoDisparo.rotation * Quaternion.Euler(0, 0, anguloActual);
@@ -111,23 +107,22 @@ public class DisparoJugador : MonoBehaviour
             if (scriptBala != null)
             {
                 int danoCalculado = Mathf.RoundToInt((scriptBala.dano + bonusDano) * multiplicadorDanoArma);
-                scriptBala.dano = Mathf.Max(1, danoCalculado); // Nunca hace menos de 1 de daño
-                // Acortamos un poco el alcance de los perdigones para que sea arma de corta distancia
+                scriptBala.dano = Mathf.Max(1, danoCalculado);
                 scriptBala.tiempoVida = 2f;
             }
         }
     }
 
-    public void MejorarCadencia(float reduccion)
+    public void MejorarCadencia(float porcentajeReduccion)
     {
-        bonusCadencia += reduccion;
+        // Ejemplo: si valor es 0.3, multiplica por 0.7 (hace que todas las armas disparen un 30% más rápido)
+        multiplicadorCadencia *= (1f - Mathf.Clamp(porcentajeReduccion, 0.05f, 0.8f));
         RecalcularCadencia();
     }
 
-    void RecalcularCadencia()
+    public void RecalcularCadencia()
     {
-        // Restamos el bonus acumulado a la velocidad base del arma que lleves puesta
-        cadenciaDisparo = Mathf.Max(0.05f, cadenciaBaseArma - bonusCadencia);
+        cadenciaDisparo = Mathf.Max(0.05f, cadenciaBaseArma * multiplicadorCadencia);
     }
 
     public void EquiparMetralleta(float nuevaCadencia)
@@ -135,7 +130,7 @@ public class DisparoJugador : MonoBehaviour
         armaActual = TipoArma.Metralleta;
         cadenciaBaseArma = nuevaCadencia;
         multiplicadorDanoArma = 0.5f;
-        RecalcularCadencia(); // Mantiene las mejoras de cadencia que ya tuvieras
+        RecalcularCadencia();
     }
 
     public void EquiparEscopeta(float nuevaCadencia)
@@ -143,8 +138,6 @@ public class DisparoJugador : MonoBehaviour
         armaActual = TipoArma.Escopeta;
         cadenciaBaseArma = nuevaCadencia;
         multiplicadorDanoArma = 0.5f;
-        RecalcularCadencia(); // Mantiene las mejoras de cadencia que ya tuvieras
+        RecalcularCadencia();
     }
-
-
 }
