@@ -15,6 +15,6 @@ MonoBehaviour:
   nombrePowerup: Chaleco Antibalas
   descripcion: "Aumenta tu salud m\xE1xima en +3 puntos"
   icono: {fileID: 0}
-  colorFicha: {r: 0, g: 1, b: 1, a: 1}
+  colorFicha: {r: 0, g: 0.12640238, b: 1, a: 1}
   tipo: 1
   valor: 2

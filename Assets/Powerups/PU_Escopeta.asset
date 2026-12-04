@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Escopeta
   descripcion: "Aumenta una estad\xEDstica del agente."
-  icono: {fileID: 0}
+  icono: {fileID: 7100757809047929424, guid: 11e5e1b0c9d171447801dbf354503b60, type: 3}
   colorFicha: {r: 1, g: 0.50393474, b: 0, a: 1}
   tipo: 6
   valor: 1.5

@@ -57,8 +57,8 @@ Transform:
   m_GameObject: {fileID: 1270941295694423156}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6, y: 0, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.2, z: 1}
+  m_LocalPosition: {x: 1.097, y: 0.021, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5984587190522388997}
@@ -216,8 +216,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.99296916, b: 0, a: 1}
+  m_Sprite: {fileID: 3799974423395803781, guid: d8473f5bb3a14f94c8f8014028e9281c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -264,7 +264,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2.88, y: 1.36}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -312,8 +312,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::movimientoEnemigo
   velocidadPatrulla: 2
-  velocidadCombate: 3.5
+  velocidadPersecucion: 3.2
   distanciaFrenado: 5
+  velocidadGiro: 8
+  radioPatrulla: 5
+  pausaEntrePuntos: 2
+  distanciaSalto: 1
+  duracionSalto: 0.15
+  anguloMaximo: 120
 --- !u!114 &6868295568504852368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,6 +337,7 @@ MonoBehaviour:
   efectoMuertePrefab: {fileID: 2428936071116424849, guid: 8390fdf26b309b2469cf9adb9dbcffe3, type: 3}
   sonidoDano: {fileID: 8300000, guid: d378a08c6ad0e98469bb4e4745414da3, type: 3}
   sonidoMuerte: {fileID: 8300000, guid: d378a08c6ad0e98469bb4e4745414da3, type: 3}
+  volumenSonidos: 0.5
   prefabDropPowerup: {fileID: 999039115614396552, guid: fa4d2088c6a0f30419c59ef9533e556a, type: 3}
   probabilidadDrop: 100
   barraVidaUI: {fileID: 0}
@@ -375,6 +382,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   memoriaCombate: 10
+  radioLlamadaRefuerzos: 10
   objetoIconoAlerta: {fileID: 9073968947879201497}
   spriteIcono: {fileID: 2283514857759877255}
   iconoDuda: {fileID: 0}

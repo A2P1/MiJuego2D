@@ -10,11 +10,22 @@ public class DisparoJugador : MonoBehaviour
     public GameObject balaPrefab;
     public Transform puntoDisparo;
     public float cadenciaDisparo = 0.25f;
-    private float multiplicadorDanoArma = 1f; // 1 = daño normal, 0.5 = mitad de daño
+    private float multiplicadorDanoArma = 1f;
+
+    [Header("Visuales de Armas")]
+    public SpriteRenderer spriteRendererArma;
+    public Sprite spritePistola;
+    public Vector3 escalaPistola = new Vector3(0.6f, 0.15f, 1f); // La escala actual de tu palito
+    public Sprite spriteMetralleta;
+    public Vector3 escalaMetralleta = new Vector3(1f, 1f, 1f);
+    public Sprite spriteEscopeta;
+    public Vector3 escalaEscopeta = new Vector3(1f, 1f, 1f);     // Proporción 1:1 sin estirar
+    public Vector2 offsetPuntaPistola = new Vector2(0.8f, -0.2f);
+    public Vector2 offsetPuntaLarga = new Vector2(1.1f, -0.2f);
 
     [Header("Mejoras Acumuladas")]
     public int bonusDano = 0;
-    public float multiplicadorCadencia = 1f; // 1 = velocidad normal, 0.7 = 30% más rápido
+    public float multiplicadorCadencia = 1f;
     private float cadenciaBaseArma = 0.25f;
 
     [Header("Sonidos")]
@@ -24,10 +35,9 @@ public class DisparoJugador : MonoBehaviour
     [Range(0f, 1f)] public float volumenEscopeta = 0.5f;
     private AudioSource audioSource;
 
-
     [Header("Configuración Escopeta")]
-    public int perdigonesEscopeta = 5;    // Cuántas balas dispara de golpe
-    public float dispersionEscopeta = 25f; // Ángulo total del abanico en grados
+    public int perdigonesEscopeta = 5;
+    public float dispersionEscopeta = 25f;
 
     private float siguienteDisparo = 0f;
     private SistemaRuido sistemaRuido;
@@ -38,6 +48,7 @@ public class DisparoJugador : MonoBehaviour
         sistemaRuido = GetComponent<SistemaRuido>();
         cadenciaBaseArma = cadenciaDisparo;
         RecalcularCadencia();
+        ActualizarVisualArma();
     }
 
     void Update()
@@ -46,12 +57,10 @@ public class DisparoJugador : MonoBehaviour
 
         bool quiereDisparar = false;
 
-        // Si es Metralleta, dispara mientras mantienes pulsado el clic izquierdo
         if (armaActual == TipoArma.Metralleta)
         {
             quiereDisparar = Mouse.current.leftButton.isPressed;
         }
-        // Si es Pistola o Escopeta, obliga a hacer clic por cada disparo
         else
         {
             quiereDisparar = Mouse.current.leftButton.wasPressedThisFrame;
@@ -59,18 +68,19 @@ public class DisparoJugador : MonoBehaviour
 
         if (quiereDisparar)
         {
-            // Variamos ligeramente el tono de forma segura antes de disparar
             if (audioSource != null) audioSource.pitch = Random.Range(0.92f, 1.08f);
 
             if (armaActual == TipoArma.Escopeta)
             {
                 DispararEscopeta();
-                if (audioSource != null && sonidoEscopeta != null) audioSource.PlayOneShot(sonidoEscopeta, volumenEscopeta);
+                if (audioSource != null && sonidoEscopeta != null)
+                    audioSource.PlayOneShot(sonidoEscopeta, volumenEscopeta);
             }
             else
             {
                 DispararUnaBala(puntoDisparo.rotation);
-                if (audioSource != null && sonidoPistola != null) audioSource.PlayOneShot(sonidoPistola, volumenPistola);
+                if (audioSource != null && sonidoPistola != null)
+                    audioSource.PlayOneShot(sonidoPistola, volumenPistola);
             }
 
             siguienteDisparo = Time.time + cadenciaDisparo;
@@ -89,7 +99,7 @@ public class DisparoJugador : MonoBehaviour
         if (scriptBala != null)
         {
             int danoCalculado = Mathf.RoundToInt((scriptBala.dano + bonusDano) * multiplicadorDanoArma);
-            scriptBala.dano = Mathf.Max(1, danoCalculado); // Nunca hace menos de 1 de daño
+            scriptBala.dano = Mathf.Max(1, danoCalculado);
         }
     }
 
@@ -118,7 +128,6 @@ public class DisparoJugador : MonoBehaviour
 
     public void MejorarCadencia(float porcentajeReduccion)
     {
-        // Ejemplo: si valor es 0.3, multiplica por 0.7 (hace que todas las armas disparen un 30% más rápido)
         multiplicadorCadencia *= (1f - Mathf.Clamp(porcentajeReduccion, 0.05f, 0.8f));
         RecalcularCadencia();
     }
@@ -134,6 +143,7 @@ public class DisparoJugador : MonoBehaviour
         cadenciaBaseArma = nuevaCadencia;
         multiplicadorDanoArma = 0.5f;
         RecalcularCadencia();
+        ActualizarVisualArma();
     }
 
     public void EquiparEscopeta(float nuevaCadencia)
@@ -142,5 +152,33 @@ public class DisparoJugador : MonoBehaviour
         cadenciaBaseArma = nuevaCadencia;
         multiplicadorDanoArma = 0.5f;
         RecalcularCadencia();
+        ActualizarVisualArma();
     }
+
+    public void ActualizarVisualArma()
+    {
+        if (spriteRendererArma == null) return;
+
+        spriteRendererArma.color = Color.white;
+
+        if (armaActual == TipoArma.Escopeta)
+        {
+            if (spriteEscopeta != null) spriteRendererArma.sprite = spriteEscopeta;
+            spriteRendererArma.transform.localScale = escalaEscopeta;
+            if (puntoDisparo != null) puntoDisparo.localPosition = offsetPuntaLarga;
+        }
+        else if (armaActual == TipoArma.Metralleta)
+        {
+            if (spriteMetralleta != null) spriteRendererArma.sprite = spriteMetralleta;
+            spriteRendererArma.transform.localScale = escalaMetralleta;
+            if (puntoDisparo != null) puntoDisparo.localPosition = offsetPuntaLarga;
+        }
+        else
+        {
+            if (spritePistola != null) spriteRendererArma.sprite = spritePistola;
+            spriteRendererArma.transform.localScale = escalaPistola;
+            if (puntoDisparo != null) puntoDisparo.localPosition = offsetPuntaPistola;
+        }
+    }
+
 }

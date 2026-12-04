@@ -15,6 +15,6 @@ MonoBehaviour:
   nombrePowerup: Adrenalina
   descripcion: "Aumenta una estad\xEDstica del agente."
   icono: {fileID: 0}
-  colorFicha: {r: 0, g: 1, b: 0.13914847, a: 1}
+  colorFicha: {r: 0.9008031, g: 0, b: 1, a: 1}
   tipo: 0
   valor: 10
