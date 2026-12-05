@@ -13,15 +13,27 @@ public class movimientoEnemigo : MonoBehaviour
     public float radioPatrulla = 5f;
     public float pausaEntrePuntos = 2f;
 
+    [Header("Empujón")]
+    public float duracionEmpujon = 0.1f;       // Igual que el jugador
+
     private NavMeshAgent agente;
     private IAEnemigo ia;
+    private Rigidbody2D rb;
     private float temporizadorPausa = 0f;
-    private Vector2 empujeActual;
+    private float tiempoEmpujon = 0f;
 
     void Start()
     {
         agente = GetComponent<NavMeshAgent>();
         ia = GetComponent<IAEnemigo>();
+
+        // Mismo sistema que el jugador: un Rigidbody2D al que le damos velocidad
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null) rb = gameObject.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rb.linearVelocity = Vector2.zero;
 
         agente.updateRotation = false;
         agente.updateUpAxis = false;
@@ -35,14 +47,17 @@ public class movimientoEnemigo : MonoBehaviour
 
     void Update()
     {
-        if (agente == null || !agente.isOnNavMesh) return;
+        if (agente == null) return;
 
-        // 1. Empujón recto clásico hacia atrás al recibir balas
-        if (empujeActual.magnitude > 0.1f)
+        // EMPUJÓN: mientras dura, el Rigidbody2D mueve al enemigo y el agente está apagado
+        if (tiempoEmpujon > 0f)
         {
-            agente.Move(empujeActual * Time.deltaTime);
-            empujeActual = Vector2.Lerp(empujeActual, Vector2.zero, 10f * Time.deltaTime);
+            tiempoEmpujon -= Time.deltaTime;
+            if (tiempoEmpujon <= 0f) TerminarEmpujon();
+            return;
         }
+
+        if (!agente.isOnNavMesh) return;
 
         // 2. ESTADO VIGILANDO: Patrulla tranquila por la zona
         if (ia.estadoActual == IAEnemigo.Estado.Vigilando)
@@ -109,8 +124,23 @@ public class movimientoEnemigo : MonoBehaviour
         }
     }
 
+    // Igual que MovimientoJugador.AplicarEmpujon: velocidad al Rigidbody2D durante un instante
     public void AplicarEmpujon(Vector2 direccionBala, float fuerza)
     {
-        empujeActual = direccionBala.normalized * fuerza;
+        if (agente != null) agente.enabled = false;   // El agente no debe pelearse con el empujón
+        tiempoEmpujon = duracionEmpujon;
+        rb.linearVelocity = direccionBala.normalized * fuerza;
+    }
+
+    void TerminarEmpujon()
+    {
+        rb.linearVelocity = Vector2.zero;
+
+        // Volvemos a encender el agente colocándolo sobre el NavMesh (también lo saca de las paredes)
+        agente.enabled = true;
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+        {
+            agente.Warp(hit.position);
+        }
     }
 }
