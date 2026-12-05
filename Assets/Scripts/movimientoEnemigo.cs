@@ -21,6 +21,8 @@ public class movimientoEnemigo : MonoBehaviour
     private Rigidbody2D rb;
     private float temporizadorPausa = 0f;
     private float tiempoEmpujon = 0f;
+    private float radioCuerpo = 0.3f;
+    private const float margenPared = 0.05f;
 
     void Start()
     {
@@ -34,6 +36,9 @@ public class movimientoEnemigo : MonoBehaviour
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         rb.linearVelocity = Vector2.zero;
+        // Radio aproximado del enemigo para detectar paredes con precisión
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null) radioCuerpo = Mathf.Min(col.bounds.extents.x, col.bounds.extents.y) * 0.9f;
 
         agente.updateRotation = false;
         agente.updateUpAxis = false;
@@ -102,7 +107,21 @@ public class movimientoEnemigo : MonoBehaviour
 
         GirarHacia(ia.puntoDeInteres);
     }
+    void FixedUpdate()
+    {
+        if (tiempoEmpujon <= 0f || ia == null) return;
 
+        Vector2 velocidad = rb.linearVelocity;
+        float distanciaPaso = velocidad.magnitude * Time.fixedDeltaTime;
+        if (distanciaPaso <= 0f) return;
+
+        // Miramos si hay una pared en el camino de este paso; si la hay, el empujón se corta
+        RaycastHit2D choque = Physics2D.CircleCast(rb.position, radioCuerpo, velocidad.normalized, distanciaPaso + margenPared, ia.capaObstaculos);
+        if (choque.collider != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+    }
     void ElegirNuevoPuntoPatrulla()
     {
         Vector2 puntoAleatorio = (Vector2)transform.position + Random.insideUnitCircle * radioPatrulla;
