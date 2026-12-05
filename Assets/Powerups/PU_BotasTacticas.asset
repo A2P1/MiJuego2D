@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Botas tacticas
   descripcion: Aumenta tu velocidad de movimiento
-  icono: {fileID: 0}
-  colorFicha: {r: 0, g: 1, b: 0.80870605, a: 1}
+  icono: {fileID: 7504423895418047852, guid: 42c2dce21c1b32645bbcc0d1535e0cde, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 2
   valor: 0.8

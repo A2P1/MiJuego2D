@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Botiquin
   descripcion: "Aumenta una estad\xEDstica del agente."
-  icono: {fileID: 0}
-  colorFicha: {r: 0, g: 1, b: 0.14966941, a: 1}
+  icono: {fileID: 6747993886316209149, guid: 04ce85072e6f2874184df816671ccbf2, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 0
   valor: 10

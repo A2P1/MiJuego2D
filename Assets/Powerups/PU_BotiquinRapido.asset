@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Adrenalina
   descripcion: "Aumenta una estad\xEDstica del agente."
-  icono: {fileID: 0}
-  colorFicha: {r: 0.9008031, g: 0, b: 1, a: 1}
+  icono: {fileID: 3538808702559978243, guid: 5458d28e2de8bf04ab508f78f279f050, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 0
   valor: 10

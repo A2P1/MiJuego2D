@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Chaleco Antibalas
   descripcion: "Aumenta tu salud m\xE1xima en +3 puntos"
-  icono: {fileID: 0}
-  colorFicha: {r: 0, g: 0.12640238, b: 1, a: 1}
+  icono: {fileID: -5594460494791208027, guid: c84e76d778e1f694382d22c156f82359, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 1
   valor: 2

@@ -21,7 +21,7 @@ public class ControladorMenus : MonoBehaviour
             Destroy(ProgresoJugador.instancia.gameObject);
         }
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Instrucciones");
+        SceneManager.LoadScene("Planta1");
     }
 
     public void VolverAlMenu()

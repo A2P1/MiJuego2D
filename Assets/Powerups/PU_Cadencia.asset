@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da17a92785d7a564cba61e12d4b0d7f8, type: 3}
   m_Name: PU_Cadencia
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
-  nombrePowerup: CADENCIA DE DISPARO
+  nombrePowerup: "Gatillo R\xE1pido"
   descripcion: "Aumenta una estad\xEDstica del agente."
-  icono: {fileID: 0}
-  colorFicha: {r: 0, g: 0, b: 0, a: 1}
+  icono: {fileID: -14738845925477789, guid: f4fcc3bdfcf2ade448aa85b725ce95b4, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 3
   valor: 0.3

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DatosPowerup
   nombrePowerup: Metralleta
   descripcion: "Aumenta una estad\xEDstica del agente."
-  icono: {fileID: 0}
-  colorFicha: {r: 1, g: 0.9864793, b: 0, a: 1}
+  icono: {fileID: 8153657307040129, guid: d03c3ed5b1e360e47a01f0317dee010e, type: 3}
+  colorFicha: {r: 1, g: 1, b: 1, a: 1}
   tipo: 5
   valor: 0.15

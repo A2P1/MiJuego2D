@@ -317,6 +317,7 @@ MonoBehaviour:
   velocidadGiro: 8
   radioPatrulla: 5
   pausaEntrePuntos: 2
+  puedeEsquivar: 1
   distanciaSalto: 1
   duracionSalto: 0.15
   anguloMaximo: 120
