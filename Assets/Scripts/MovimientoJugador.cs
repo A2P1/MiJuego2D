@@ -3,6 +3,11 @@ using UnityEngine.InputSystem;
 
 public class MovimientoJugador : MonoBehaviour
 {
+    [Header("Límites Máximos")]
+    public float velocidadNormalMaxima = 12f;
+    public float velocidadSprintMaxima = 16f;
+
+    [Header("Velocidades Actuales")]
     public float velocidadNormal = 4.5f;
     public float velocidadSprint = 8f;
 
@@ -10,7 +15,7 @@ public class MovimientoJugador : MonoBehaviour
     private Vector2 direccion;
     private Camera camaraPrincipal;
     private float tiempoAturdido = 0f;
-    private SistemaRuido sistemaRuido; // Referencia al nuevo script
+    private SistemaRuido sistemaRuido;
 
     void Start()
     {
@@ -33,13 +38,12 @@ public class MovimientoJugador : MonoBehaviour
         bool seMueve = direccion.magnitude > 0.1f;
         bool estaCorriendo = seMueve && Keyboard.current.leftShiftKey.isPressed;
 
-        // Avisamos al sistema de ruido
         if (sistemaRuido != null)
         {
             sistemaRuido.ActualizarRuidoMovimiento(seMueve, estaCorriendo);
         }
 
-        // 3. Apuntado con el ratón (lo dejamos fuera del aturdimiento para poder apuntar siempre)
+        // 3. Apuntado con el ratón
         Vector2 posicionRatonPantalla = Mouse.current.position.ReadValue();
         Vector3 posicionRatonMundo = camaraPrincipal.ScreenToWorldPoint(posicionRatonPantalla);
         Vector2 direccionMirada = (Vector2)posicionRatonMundo - rb.position;
@@ -57,7 +61,10 @@ public class MovimientoJugador : MonoBehaviour
     {
         if (tiempoAturdido <= 0)
         {
-            // Elegimos velocidad según si pulsamos Shift o no
+            // Nos aseguramos de que las velocidades nunca superen el tope máximo
+            velocidadNormal = Mathf.Min(velocidadNormal, velocidadNormalMaxima);
+            velocidadSprint = Mathf.Min(velocidadSprint, velocidadSprintMaxima);
+
             float velocidadActual = Keyboard.current.leftShiftKey.isPressed ? velocidadSprint : velocidadNormal;
             rb.linearVelocity = direccion * velocidadActual;
         }

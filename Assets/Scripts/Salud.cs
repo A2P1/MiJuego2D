@@ -116,5 +116,11 @@ public class Salud : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("Planta1");
     }
+    public void SalirDelJuego()
+    {
+        Debug.Log("Saliendo del juego...");
+        Application.Quit();
+    }
+
 }
 
