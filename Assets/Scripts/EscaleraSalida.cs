@@ -1,11 +1,13 @@
 using UnityEngine;
-using TMPro; // Necesario para actualizar el texto en pantalla
+using UnityEngine.SceneManagement; // Añadido para cargar directo la victoria
+using TMPro;
 
 public class EscaleraSalida : MonoBehaviour
 {
     public string nombreSiguientePlanta = "Planta2";
+    public bool esEscaleraFinal = false; // Marcar solo en la Planta 4
     public UIEleccionPowerup uiEleccion;
-    public TextMeshProUGUI textoContadorEnemigos; // Arrastraremos aquí TextoEnemigosRestantes
+    public TextMeshProUGUI textoContadorEnemigos;
 
     private SpriteRenderer sr;
     private bool estaAbierta = false;
@@ -19,11 +21,9 @@ public class EscaleraSalida : MonoBehaviour
 
     void Update()
     {
-        // Contamos cuántos enemigos siguen vivos en la escena
         GameObject[] enemigosVivos = GameObject.FindGameObjectsWithTag("Enemy");
         int cantidad = enemigosVivos.Length;
 
-        // Actualizamos el texto en pantalla
         if (textoContadorEnemigos != null)
         {
             if (cantidad > 0)
@@ -55,7 +55,13 @@ public class EscaleraSalida : MonoBehaviour
         if (estaAbierta && !yaUsada && otro.CompareTag("Player"))
         {
             yaUsada = true;
-            if (uiEleccion != null)
+
+            // Si es la última planta, saltamos directo a la Pantalla de Victoria
+            if (esEscaleraFinal)
+            {
+                SceneManager.LoadScene(nombreSiguientePlanta);
+            }
+            else if (uiEleccion != null)
             {
                 uiEleccion.MostrarOpciones(nombreSiguientePlanta);
             }

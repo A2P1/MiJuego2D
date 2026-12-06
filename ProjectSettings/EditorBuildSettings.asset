@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MenuPrincipal.unity
+    guid: 9435e74f6ba30a14a80c421c600ec9ca
+  - enabled: 1
     path: Assets/Scenes/Instrucciones.unity
     guid: a5a95cae18cdcb546a2c162dd76ae46b
   - enabled: 1
@@ -20,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Planta4.unity
     guid: 3333d621602e63743963a451a63bd177
+  - enabled: 1
+    path: Assets/Scenes/Victoria.unity
+    guid: 6a7565ddc41608b4fa6768aee84926b0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
